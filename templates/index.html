@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Performance Monitor</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #222;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        input {
+            width: 75%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+
+        .failed {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>API Performance Monitor</h1>
+    <p>Monitor API response time and performance.</p>
+
+    <div class="card">
+        <h2>Monitor an API</h2>
+
+        <form method="POST">
+            <input
+                type="text"
+                name="url"
+                placeholder="Enter API URL (https://example.com)"
+                required
+            >
+
+            <button type="submit">Monitor API</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Monitoring History</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>API URL</th>
+                    <th>Status Code</th>
+                    <th>Response Time (ms)</th>
+                    <th>Result</th>
+                    <th>Checked At</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for metric in metrics %}
+                <tr>
+                    <td>{{ metric.url }}</td>
+                    <td>{{ metric.status_code or "N/A" }}</td>
+                    <td>{{ metric.response_time }}</td>
+                    <td>
+                        {% if metric.success %}
+                            <span class="success">Success</span>
+                        {% else %}
+                            <span class="failed">Failed</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ metric.checked_at }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">No monitoring records available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>
